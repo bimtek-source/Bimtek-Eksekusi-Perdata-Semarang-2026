@@ -1,1 +1,531 @@
-Hello World
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bimbingan Teknis PNBP • Penyelesaian Sengketa Perkara Keperdataan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Lora:wght@400;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/0/0f/Logo_Mahkamah_Agung_RI.png">
+    <style>
+        :root {
+        
+            --bg-gradient:linear-gradient(135deg,#032b44,#075985,#0f766e,#0e7490,#164e63);--card-bg:rgba(3,28,48,.6);--card-border:rgba(186,230,253,.3);--text-color:#effaff;--subhead-color:#bae6fd;--title-gradient:linear-gradient(135deg,#fff,#bfdbfe);--theme-color:#cffafe;--theme-bg:rgba(3,51,72,.5);--date-bg:rgba(3,42,63,.38);--btn-bg:rgba(4,43,64,.7);--btn-hover-bg:rgba(14,116,144,.78);--btn-border:rgba(186,230,253,.22);--zoom-btn-bg-start:#2563eb;--zoom-btn-bg-end:#0e7490;--zoom-btn-hover-start:#3b82f6;--zoom-btn-hover-end:#0891b2;--zoom-btn-border-left:#7dd3fc;--materi-btn-bg-start:#0f766e;--materi-btn-bg-end:#115e59;--materi-btn-hover-start:#14b8a6;--materi-btn-hover-end:#0f766e;--regist-btn-bg-start:#4338ca;--regist-btn-bg-end:#312e81;--regist-btn-hover-start:#6366f1;--regist-btn-hover-end:#4338ca;--wa-btn-bg-start:#166534;--wa-btn-bg-end:#15803d;--wa-btn-hover-start:#22c55e;--wa-btn-hover-end:#16a34a;--info-row-bg:rgba(3,51,72,.46);--info-value-color:#dbeafe;--copy-btn-bg:rgba(255,255,255,.08);--copy-btn-border:rgba(186,230,253,.24);--memo-trigger-bg-start:#dbeafe;--memo-trigger-bg-end:#bfdbfe;--memo-trigger-color:#1e3a8a;--memo-trigger-hover-bg-start:#bfdbfe;--memo-trigger-hover-bg-end:#93c5fd;--memo-paper-bg:#f0f9ff;--memo-paper-text:#0c4a6e;--footer-border:rgba(186,230,253,.2);
+        
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Poppins', sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; position:relative; color:var(--text-color); }
+        h1,h2,h3,.event-title,.theme,.memo-header { font-family: 'Lora', sans-serif; }
+
+        .animated-bg { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-2; overflow:hidden; }
+        .gradient-core { position:absolute; top:0; left:0; width:100%; height:100%; background:var(--bg-gradient); background-size:400% 400%; animation:gradientFlow 18s ease infinite; opacity:0.9; }
+        @keyframes gradientFlow { 0%{background-position:0% 0%} 25%{background-position:50% 100%} 50%{background-position:100% 50%} 75%{background-position:50% 0%} 100%{background-position:0% 0%} }
+        .shape { position:absolute; border-radius:50%; filter:blur(65px); pointer-events:none; will-change:transform; }
+        .shape-1 { width:450px; height:450px; top:-150px; left:-100px; background:radial-gradient(circle, #ff9a9e, #fad0c4, #fbc2eb); animation:floatShape 22s infinite alternate ease-in-out; }
+        .shape-2 { width:550px; height:550px; bottom:-200px; right:-150px; background:radial-gradient(circle, #a18cd1, #fbc2eb, #84fab0); animation:floatShape 28s infinite alternate-reverse ease-in-out; opacity:0.7; }
+        .shape-3 { width:350px; height:350px; top:40%; left:60%; background:radial-gradient(circle, #43e97b, #38f9d7); animation:floatShape 19s infinite alternate ease; opacity:0.6; filter:blur(70px); }
+        .shape-4 { width:280px; height:280px; bottom:10%; left:5%; background:radial-gradient(circle, #fccb90, #d57eeb); animation:floatShape2 24s infinite alternate ease-in-out; opacity:0.5; }
+        @keyframes floatShape { 0%{ transform:translate(0,0) scale(1); } 100%{ transform:translate(70px,50px) scale(1.2); } }
+        @keyframes floatShape2 { 0%{ transform:translate(0,0) rotate(0deg) scale(1); } 100%{ transform:translate(-50px,-60px) rotate(8deg) scale(1.15); } }
+        @keyframes bgPulse {0%,100%{transform:scale(1);filter:saturate(1)}50%{transform:scale(1.04);filter:saturate(1.2)}}
+        .fx-pulse .gradient-core { animation:gradientFlow 18s ease infinite, bgPulse 7s ease-in-out infinite; }
+        @keyframes waveBg { 0%,100%{transform:translateX(-2%) scale(1)} 50%{transform:translateX(2%) scale(1.04)} }
+        @keyframes meshDrift { 0%{background-position:0% 20%,100% 80%,50% 50%} 50%{background-position:100% 70%,0% 30%,70% 20%} 100%{background-position:0% 20%,100% 80%,50% 50%} }
+        @keyframes shimmerBg { 0%{filter:hue-rotate(0deg) saturate(1)} 50%{filter:hue-rotate(20deg) saturate(1.15)} 100%{filter:hue-rotate(0deg) saturate(1)} }
+        @keyframes blockFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+        @keyframes blockPulse {0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+        @keyframes blockBounce {0%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}60%{transform:translateY(0)}}
+        @keyframes blockSway {0%,100%{transform:rotate(0deg)}50%{transform:rotate(.8deg)}}
+        @keyframes blockSpin {0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+        @keyframes blockGlow {0%,100%{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}50%{filter:drop-shadow(0 0 10px rgba(255,255,255,.42))}}
+        @keyframes blockShimmer {0%{background-position:-200% 0}100%{background-position:200% 0}}
+        @keyframes blockWiggle {0%,100%{transform:rotate(0)}25%{transform:rotate(-1.4deg)}75%{transform:rotate(1.4deg)}}
+        .fx-aurora .gradient-core { animation:gradientFlow 18s ease infinite, shimmerBg 12s ease-in-out infinite; }
+        .fx-wave .gradient-core { animation:gradientFlow 24s ease infinite, waveBg 8s ease-in-out infinite; }
+        .fx-mesh .gradient-core { background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.12),transparent 34%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.12),transparent 32%),var(--bg-gradient); background-size:120% 120%,120% 120%,400% 400%; animation:meshDrift 18s ease-in-out infinite; }
+        .fx-shimmer .gradient-core { animation:gradientFlow 18s ease infinite, shimmerBg 7s ease-in-out infinite; }
+        .fx-none .gradient-core, .fx-none .shape { animation:none!important; }
+        .block-anim-float { animation:blockFloat 3.8s ease-in-out infinite; }
+        .block-anim-pulse { animation:blockPulse 3s ease-in-out infinite; }
+        .block-anim-bounce { animation:blockBounce 4.5s ease-in-out infinite; }
+        .block-anim-sway { animation:blockSway 4.5s ease-in-out infinite; }
+        .block-anim-spin i:first-child { animation:blockSpin 9s linear infinite; }
+        .block-anim-glow { animation:blockGlow 2.8s ease-in-out infinite; }
+        .block-anim-shimmer { position:relative; overflow:hidden; }
+        .block-anim-shimmer::after { content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.16),transparent 70%);background-size:200% 100%;animation:blockShimmer 3.5s linear infinite;pointer-events:none; }
+        .block-anim-wiggle { animation:blockWiggle 3.6s ease-in-out infinite; }
+        .sprinkle-layer { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+        .sprinkle-item { position:absolute; opacity:.75; will-change:transform; }
+        .sprinkle-sparkles .sprinkle-item::before { content:'✦'; }
+        .sprinkle-stars .sprinkle-item::before { content:'★'; }
+        .sprinkle-confetti .sprinkle-item::before { content:'▰'; }
+        .sprinkle-snow .sprinkle-item::before { content:'❄'; }
+        .sprinkle-bubbles .sprinkle-item { width:10px;height:10px;border:1px solid rgba(255,255,255,.45);border-radius:50%; }
+        .sprinkle-dust .sprinkle-item { width:3px;height:3px;background:currentColor;border-radius:50%; }
+        @keyframes sprinkleFall {0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+        .sprinkle-item { animation:sprinkleFall var(--duration) linear infinite; animation-delay:var(--delay); }
+        .reduce-motion *,.reduce-motion *::before,.reduce-motion *::after { animation-duration:0.001ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; }
+        .noise-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:repeating-radial-gradient(circle at 20% 30%, rgba(0,0,0,0.05), rgba(0,0,0,0.02) 2px, transparent 3px, transparent 6px); pointer-events:none; z-index:-1; }
+        .theme-terminal .noise-overlay { background:repeating-linear-gradient(0deg, rgba(74,222,128,.025) 0, rgba(74,222,128,.025) 1px, transparent 1px, transparent 4px); }
+        .theme-mono .noise-overlay { opacity:.35; }
+
+
+        .page-tools{position:fixed;right:18px;top:18px;z-index:20;display:flex;gap:.55rem;flex-wrap:wrap;justify-content:flex-end}.page-tool{display:inline-flex;align-items:center;gap:7px;padding:.55rem .8rem;border-radius:999px;background:rgba(15,23,42,.58);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(0,0,0,.16);font:600 .76rem Inter,sans-serif;transition:transform .2s ease,background .2s ease}.page-tool:hover{transform:translateY(-2px);background:rgba(15,23,42,.8)}
+        .linktree-card { max-width:680px; width:100%; background:var(--card-bg); backdrop-filter:blur(16px); border-radius:2rem; padding:2rem 2rem; text-align:center; box-shadow:0 25px 45px rgba(0,0,0,0.3),0 0 0 1px rgba(255,255,255,0.08); transition:transform 0.3s ease, box-shadow 0.3s ease; border:1px solid var(--card-border); }
+        .linktree-card:hover { transform:translateY(-5px); box-shadow:0 32px 55px rgba(0,0,0,0.4); }
+        .logo { margin-bottom:1rem; perspective:900px; } .logo-img { width:100px; max-width:60vw; height:auto; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3)); background:rgba(255,255,255,0.1); border-radius:20px; padding:6px; }
+        .logo-style-circle .logo-img{border-radius:50%}.logo-style-square .logo-img{border-radius:8px}.logo-style-plain .logo-img{background:transparent;padding:0;border-radius:0}
+        @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}@keyframes logoBounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-11px)}60%{transform:translateY(0)}}@keyframes logoSway{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}@keyframes logoSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes logoGlow{0%,100%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.3)) drop-shadow(0 0 0 rgba(255,255,255,0))}50%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.3)) drop-shadow(0 0 18px rgba(255,255,255,.55))}}@keyframes logoShimmer{0%{filter:brightness(1)}50%{filter:brightness(1.18)}100%{filter:brightness(1)}}@keyframes logoWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}@keyframes logoOrbit{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(2deg)}100%{transform:translateY(0) rotate(0)}}
+        .logo-anim-float .logo-img{animation:logoFloat 4s ease-in-out infinite}.logo-anim-pulse .logo-img{animation:logoPulse 3s ease-in-out infinite}.logo-anim-bounce .logo-img{animation:logoBounce 4s ease-in-out infinite}.logo-anim-sway .logo-img{animation:logoSway 4.5s ease-in-out infinite}.logo-anim-spin .logo-img{animation:logoSpin 9s linear infinite}.logo-anim-glow .logo-img{animation:logoGlow 3s ease-in-out infinite}.logo-anim-shimmer .logo-img{animation:logoShimmer 2.8s ease-in-out infinite}.logo-anim-wiggle .logo-img{animation:logoWiggle 3.6s ease-in-out infinite}.logo-anim-orbit .logo-img{animation:logoOrbit 5s ease-in-out infinite}.logo-anim-none .logo-img{animation:none}
+        .event-title { font-size:2rem; font-weight:700; letter-spacing:-0.2px; margin:0.5rem 0 0.25rem; background:var(--title-gradient); -webkit-background-clip:text; background-clip:text; color:transparent; line-height:1.2; }
+        .subhead { font-size:0.9rem; font-weight:400; opacity:0.9; margin-bottom:0.5rem; color:var(--subhead-color); }
+        .theme { font-size:1.3rem; font-weight:600; margin:0.25rem 0; color:var(--theme-color); background:var(--theme-bg); display:inline-block; padding:0.2rem 1.2rem; border-radius:40px; backdrop-filter:blur(4px); }
+        .date { font-size:1rem; font-weight:500; margin-top:0.7rem; opacity:0.95; display:flex; align-items:center; justify-content:center; gap:8px; background:var(--date-bg); width:fit-content; margin-left:auto; margin-right:auto; padding:0.5rem 1.5rem; border-radius:30px; }
+        .memo-trigger-btn { display:inline-flex; align-items:center; gap:8px; margin-top:0.8rem; background:linear-gradient(135deg, var(--memo-trigger-bg-start), var(--memo-trigger-bg-end)); color:var(--memo-trigger-color); border:2px solid #d4a43e; padding:0.5rem 1.4rem; border-radius:50px; font-weight:700; font-size:0.9rem; cursor:pointer; transition:all 0.3s ease; font-family:'Inter',sans-serif; letter-spacing:0.3px; box-shadow:0 4px 15px rgba(251,191,36,0.3); backdrop-filter:blur(4px); }
+        .memo-trigger-btn:hover { background:linear-gradient(135deg, var(--memo-trigger-hover-bg-start), var(--memo-trigger-hover-bg-end)); color:#5c2d0a; transform:translateY(-3px); box-shadow:0 8px 25px rgba(251,191,36,0.5); border-color:#b8860b; }
+        .memo-trigger-btn i { font-size:1rem; animation:memoPulse 2s infinite; }
+        @keyframes memoPulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.25); } }
+
+        .links-container { display:flex; flex-direction:column; gap:1.2rem; margin:1.5rem 0 1.5rem; }
+        .zoom-block { background:rgba(20,25,55,0.45); backdrop-filter:blur(7px); border-radius:28px; padding:1rem 1rem 1.15rem; border:1px solid rgba(255,255,255,0.15); box-shadow:0 12px 28px rgba(0,0,0,.14); }
+        .link-btn { display:flex; align-items:center; justify-content:center; gap:12px; background:var(--btn-bg); backdrop-filter:blur(4px); padding:1rem 1.2rem; border-radius:100px; text-decoration:none; font-weight:600; font-size:1.05rem; color:var(--text-color); transition:all 0.25s ease; border:1px solid var(--btn-border); box-shadow:0 2px 6px rgba(0,0,0,0.2); }
+        .link-btn i { font-size:1.2rem; width:1.8rem; }
+        .link-btn:hover { background:var(--btn-hover-bg); transform:scale(1.02) translateY(-2px); border-color:rgba(255,255,255,0.5); }
+        .zoom-btn { background:linear-gradient(95deg, var(--zoom-btn-bg-start), var(--zoom-btn-bg-end)); border-left:4px solid var(--zoom-btn-border-left); margin-bottom:0.7rem; min-height:56px; padding:1.05rem 1.2rem; font-size:1.08rem; font-weight:700; }
+        .zoom-btn i { font-size:1.35rem; }
+        .zoom-btn:hover { background:linear-gradient(95deg, var(--zoom-btn-hover-start), var(--zoom-btn-hover-end)); }
+        .materi-btn { background:linear-gradient(95deg, var(--materi-btn-bg-start), var(--materi-btn-bg-end)); border-left:4px solid #00cec9; }
+        .materi-btn:hover { background:linear-gradient(95deg, var(--materi-btn-hover-start), var(--materi-btn-hover-end)); }
+        .regist-btn { background:linear-gradient(95deg, var(--regist-btn-bg-start), var(--regist-btn-bg-end)); border-left:4px solid #c084fc; }
+        .regist-btn:hover { background:linear-gradient(95deg, var(--regist-btn-hover-start), var(--regist-btn-hover-end)); }
+        .wa-btn { background:linear-gradient(95deg, var(--wa-btn-bg-start), var(--wa-btn-bg-end)); border-left:4px solid #25D366; }
+        .wa-btn:hover { background:linear-gradient(95deg, var(--wa-btn-hover-start), var(--wa-btn-hover-end)); }
+
+        .meeting-info { display:flex; flex-direction:column; gap:0.7rem; padding:0 0.3rem; }
+        .info-row { display:flex; align-items:center; background:var(--info-row-bg); padding:0.6rem 1rem; border-radius:60px; backdrop-filter:blur(5px); border:1px solid rgba(255,255,255,0.1); font-size:0.95rem; }
+        .info-row i { width:1.8rem; font-size:1.1rem; color:#b3c7ff; }
+        .info-label { font-weight:600; margin-right:6px; color:#ddd; }
+        .info-value { font-family:'Inter',monospace; font-weight:600; letter-spacing:0.5px; color:var(--info-value-color); margin-right:auto; }
+        .copy-btn { background:var(--copy-btn-bg); border:1px solid var(--copy-btn-border); color:#e0e0ff; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1rem; transition:all 0.2s; backdrop-filter:blur(4px); margin-left:8px; }
+        .copy-btn:hover { background:#3a5f8f; color:white; border-color:#aac9ff; transform:scale(1.05); }
+        .copy-btn i { font-size:1rem; width:auto; margin:0; }
+
+        .custom-fields-section { margin:1.5rem 0; text-align:left; }
+        .custom-field-item { display:flex; align-items:center; justify-content:space-between; background:var(--info-row-bg); backdrop-filter:blur(4px); padding:0.6rem 1.2rem; border-radius:40px; margin-bottom:0.5rem; border:1px solid var(--btn-border); }
+        .custom-field-name { font-weight:600; font-size:0.9rem; opacity:0.9; }
+        .custom-field-value { font-weight:500; color:var(--info-value-color); }
+        .gated-btn { width:100%; cursor:pointer; background:linear-gradient(95deg, var(--regist-btn-bg-start), var(--regist-btn-bg-end)); border-left:4px solid #f59e0b; margin-bottom:0.8rem; border-radius:50px; padding:0.8rem 1.2rem; font-weight:600; transition:all 0.25s ease; color:var(--text-color); text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--btn-border); }
+        .gated-btn:hover { background:linear-gradient(95deg, var(--regist-btn-hover-start), var(--regist-btn-hover-end)); transform:translateY(-2px); }
+        .content-blocks { display:flex; flex-direction:column; gap:1rem; margin:1.3rem 0; text-align:left; }
+        .content-block { position:relative; }
+        .content-block .block-heading { display:flex; align-items:center; gap:8px; margin:0 0 .35rem .2rem; font-size:.88rem; opacity:.9; font-weight:600; }
+        .field-card { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1rem; background:var(--info-row-bg); border:1px solid var(--btn-border); border-radius:16px; backdrop-filter:blur(7px); box-shadow:0 5px 16px rgba(0,0,0,.08); }
+        .field-card .field-left { display:flex; align-items:center; gap:10px; min-width:0; }
+        .field-card .field-left i { width:1.55rem; text-align:center; }
+        .field-card .field-value { font-weight:600; color:var(--info-value-color); text-align:right; word-break:break-word; }
+        .zoom-card { background:rgba(20,25,55,0.45); backdrop-filter:blur(4px); border-radius:28px; padding:0.8rem 0.8rem 1rem 0.8rem; border:1px solid rgba(255,255,255,0.15); }
+        .block-link { display:flex; align-items:center; gap:10px; }
+        .block-html { padding:.85rem 1rem; background:var(--info-row-bg); border:1px solid var(--btn-border); border-radius:16px; }
+        .block-html img { max-width:100%; height:auto; }
+        .block-separator { display:flex; align-items:center; gap:10px; color:var(--subhead-color); opacity:.75; font-size:.75rem; }
+        .block-separator::before,.block-separator::after { content:""; height:1px; flex:1; background:var(--footer-border); }
+        .block-separator.dots::before,.block-separator.dots::after { background:radial-gradient(circle, currentColor 1px, transparent 1.5px); background-size:8px 1px; }
+        .audio-dock { margin-top:1rem; display:flex; flex-direction:column; gap:.55rem; }
+        .audio-label { font-size:.8rem; opacity:.85; text-align:left; }
+        .video-embed-wrapper, .audio-embed-wrapper { margin:0.8rem 0; border-radius:16px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.3); }
+        .video-embed-wrapper iframe { width:100%; height:240px; border:0; }
+        .audio-embed-wrapper iframe { width:100%; height:180px; border:0; }
+
+        .footer-alamat { margin-top:1.8rem; padding-top:1rem; border-top:1px solid var(--footer-border); font-size:0.75rem; opacity:0.85; display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; }
+        .footer-alamat i { font-size:0.75rem; }
+        .alamat-text { line-height:1.4; text-align:center; color:var(--text-color); }
+
+        /* Memo popup */
+        .swal2-popup.memo-popup {
+            font-family:'Inter',sans-serif; border-radius:0!important; background:transparent!important;
+            box-shadow:none!important; max-width: 560px !important;
+            width: 90% !important; max-height: 80vh;
+            padding:0!important;
+        }
+        .swal2-popup.memo-popup .swal2-html-container { margin:0!important; padding:0!important; overflow:visible!important; }
+        .swal2-popup.memo-popup .swal2-actions { margin-top:1rem!important; }
+        .swal2-popup.memo-popup .swal2-confirm {
+            background:linear-gradient(135deg, #6366f1, #4f46e5)!important; border-radius:50px!important;
+            padding:0.65rem 2rem!important; font-weight:600!important; font-size:0.95rem!important;
+            box-shadow:0 4px 15px rgba(99,102,241,0.4)!important; transition:all 0.3s ease!important;
+        }
+        .swal2-popup.memo-popup .swal2-confirm:hover {
+            background:linear-gradient(135deg, #818cf8, #6366f1)!important; transform:translateY(-2px)!important;
+            box-shadow:0 8px 22px rgba(99,102,241,0.55)!important;
+        }
+        .swal2-popup.memo-popup .swal2-close {
+            color: #555 !important; font-size: 1.8rem !important; opacity: 0.7; transition: opacity 0.2s;
+        }
+        .swal2-popup.memo-popup .swal2-close:hover { opacity: 1; color: #000 !important; }
+
+        .paper-memo-wrapper {
+            position:relative; background:var(--memo-paper-bg);
+            background-image:linear-gradient(#e8e0d5 1px, transparent 1px), linear-gradient(90deg, #e8e0d5 1px, transparent 1px), radial-gradient(ellipse at 30% 20%, #fff9f0 0%, #f5efe0 40%, #ede4d3 100%);
+            background-size:28px 28px, 28px 28px, 100% 100%; border-radius:6px;
+            padding:2.2rem 2rem 1.8rem 2rem;
+            box-shadow:0 1px 3px rgba(0,0,0,0.08), 0 6px 20px rgba(0,0,0,0.15), 0 12px 40px rgba(0,0,0,0.2), inset 0 0 0 1px rgba(255,255,255,0.5);
+            overflow-y:auto;
+            color:var(--memo-paper-text); text-align:left;
+            transform:rotate(-0.3deg); transition:transform 0.3s ease;
+        }
+        .paper-memo-wrapper:hover { transform:rotate(0deg) translateY(-2px); }
+        .paper-memo-wrapper::before {
+            content:''; position:absolute; top:-8px; left:30px; right:30px; height:16px;
+            background:repeating-linear-gradient(90deg, transparent, transparent 6px, #d4c8b8 6px, #d4c8b8 8px, transparent 8px, transparent 14px);
+            border-radius:2px 2px 0 0; opacity:0.5;
+        }
+        .paper-memo-wrapper::after {
+            content:''; position:absolute; top:-18px; left:50%; transform:translateX(-50%) rotate(-5deg);
+            width:42px; height:18px; background:linear-gradient(180deg, #b8a99a 0%, #9b8b7a 40%, #c4b5a3 100%);
+            border-radius:8px 8px 4px 4px; box-shadow:0 3px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.3); z-index:5;
+        }
+        .stamp-badge {
+            position:absolute; top:20px; right:20px; width:70px; height:70px; border:3px solid #c41e3a; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; color:#c41e3a; font-weight:700; font-size:0.65rem;
+            text-transform:uppercase; letter-spacing:0.5px; transform:rotate(15deg); opacity:0.7; pointer-events:none;
+            text-align:center; line-height:1.2; font-family:'Inter',sans-serif; box-shadow:0 0 0 4px rgba(196,30,58,0.08); background:rgba(255,255,255,0.3);
+        }
+        .memo-header { font-family:'Caveat',cursive; font-size:1.8rem; font-weight:700; color:#5c3d2e; margin-bottom:0.8rem; letter-spacing:0.5px; border-bottom:2px dashed #d4c8b8; padding-bottom:0.5rem; display:flex; align-items:center; gap:10px; }
+        .memo-header i { color:#c41e3a; font-size:1.4rem; }
+        .memo-body { font-family:'Caveat',cursive; font-size:1.2rem; line-height:1.7; color:#4a3520; font-weight:500; letter-spacing:0.2px; }
+        .memo-body .greeting { font-weight:700; font-size:1.3rem; color:#3e2f1c; display:block; margin-bottom:0.4rem; }
+        .memo-body .closing { display:block; margin-top:0.9rem; font-weight:700; color:#3e2f1c; font-size:1.25rem; }
+        .memo-body .highlight { background:rgba(255,215,0,0.25); padding:2px 6px; border-radius:3px; font-weight:600; }
+        .ql-align-center { text-align: center; }
+        .ql-align-right { text-align: right; }
+        .ql-align-justify { text-align: justify; }
+        .memo-body img { max-width: 100% !important; height: auto !important; display: block; }
+        .memo-body .ql-align-center img { margin-left: auto; margin-right: auto; }
+        .memo-body .ql-align-right img { margin-left: auto; margin-right: 0; }
+        .memo-lines { position:absolute; top:0; left:0; right:0; bottom:0; pointer-events:none; border-radius:6px; overflow:hidden; opacity:0.3; background:repeating-linear-gradient(0deg, transparent, transparent 27px, #c4b8a8 27px, #c4b8a8 28px); }
+        .memo-content-inner { position:relative; z-index:2; }
+
+        /* Theme-specific activity motifs: semantic visual elements, not only colors */
+        .theme-motif { margin:.55rem auto 1rem; display:flex; align-items:center; justify-content:center; gap:.65rem; flex-wrap:wrap; }
+        .theme-motif .motif-icon { width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; border-radius:14px; border:1px solid var(--card-border); background:rgba(255,255,255,.08); color:var(--theme-color); box-shadow:0 8px 18px rgba(0,0,0,.14); backdrop-filter:blur(8px); animation: motifFloat 4.8s ease-in-out infinite; }
+        .theme-motif .motif-icon:nth-child(2){animation-delay:-1.6s}.theme-motif .motif-icon:nth-child(3){animation-delay:-3.2s}
+        .theme-motif .motif-label { width:100%; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; opacity:.72; font-weight:700; }
+        @keyframes motifFloat { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-5px) rotate(2deg)} }
+        .theme-pblh .theme-motif .motif-icon { border-radius:50%; box-shadow:0 0 0 1px rgba(255,214,238,.12), 0 10px 25px rgba(190,24,93,.18); }
+        .theme-pblh .theme-motif .motif-label::before { content:'Akses • Perlindungan • Keadilan'; }
+        .theme-bimtek .theme-motif .motif-icon { border-radius:11px; }
+        .theme-bimtek .theme-motif .motif-label::before { content:'Belajar • Praktik • Kompetensi'; }
+        .theme-konsinyering .theme-motif .motif-icon { border-radius:10px; }
+        .theme-konsinyering .theme-motif .motif-label::before { content:'Bahas • Susun • Sepakati'; }
+        .theme-webinar .theme-motif .motif-icon { border-radius:50%; }
+        .theme-webinar .theme-motif .motif-label::before { content:'Siarkan • Terhubung • Berbagi'; }
+        .theme-rapat .theme-motif .motif-icon { border-radius:8px; }
+        .theme-rapat .theme-motif .motif-label::before { content:'Agenda • Koordinasi • Tindak Lanjut'; }
+        .theme-pblh .linktree-card::before { content:'⚖'; position:absolute; left:-18px; top:28px; font-size:58px; opacity:.09; transform:rotate(-8deg); pointer-events:none; }
+        .theme-pblh .linktree-card::after { content:'♡'; position:absolute; right:-10px; bottom:18px; font-size:86px; opacity:.07; pointer-events:none; }
+        .theme-bimtek .linktree-card::before { content:'🎓'; position:absolute; right:-12px; top:18px; font-size:64px; opacity:.08; pointer-events:none; }
+        .theme-bimtek .linktree-card::after { content:'✦'; position:absolute; left:-8px; bottom:25px; font-size:80px; opacity:.07; pointer-events:none; }
+        .theme-konsinyering .linktree-card::before { content:'🤝'; position:absolute; left:-14px; top:30px; font-size:58px; opacity:.08; pointer-events:none; }
+        .theme-konsinyering .linktree-card::after { content:'▤'; position:absolute; right:-8px; bottom:18px; font-size:84px; opacity:.06; pointer-events:none; }
+        .theme-webinar .linktree-card::before { content:'◉'; position:absolute; right:-12px; top:25px; font-size:84px; opacity:.07; pointer-events:none; }
+        .theme-webinar .linktree-card::after { content:')))'; position:absolute; left:-8px; bottom:25px; font-size:40px; letter-spacing:-6px; opacity:.06; pointer-events:none; }
+        .theme-rapat .linktree-card::before { content:'☷'; position:absolute; left:-10px; top:22px; font-size:86px; opacity:.055; pointer-events:none; }
+        .theme-rapat .linktree-card::after { content:'✓'; position:absolute; right:-8px; bottom:18px; font-size:82px; opacity:.055; pointer-events:none; }
+        .theme-pblh .event-title,.theme-bimtek .event-title,.theme-konsinyering .event-title,.theme-webinar .event-title,.theme-rapat .event-title { position:relative; z-index:2; }
+        .theme-pblh .theme-motif,.theme-bimtek .theme-motif,.theme-konsinyering .theme-motif,.theme-webinar .theme-motif,.theme-rapat .theme-motif { position:relative; z-index:2; }
+        @media (prefers-reduced-motion: reduce) { .theme-motif .motif-icon { animation:none !important; } }
+
+        /* Preset structural variations: same data, different visual personality */
+        .theme-pblh .linktree-card{border-radius:34px 34px 18px 18px;box-shadow:0 25px 60px rgba(113,28,84,.30)} .theme-pblh .link-btn{border-radius:20px} .theme-pblh .theme{border-radius:999px} .theme-bimtek .linktree-card{border-radius:22px;box-shadow:0 22px 55px rgba(3,105,161,.26)} .theme-bimtek .link-btn{border-radius:14px} .theme-konsinyering .linktree-card{border-radius:18px;box-shadow:0 24px 60px rgba(92,66,25,.26)} .theme-konsinyering .link-btn{border-radius:10px} .theme-webinar .linktree-card{border-radius:28px;box-shadow:0 25px 65px rgba(67,56,202,.24)} .theme-webinar .link-btn{border-radius:16px} .theme-rapat .linktree-card{border-radius:14px;box-shadow:0 22px 45px rgba(15,23,42,.38)} .theme-rapat .link-btn{border-radius:9px}
+        .theme-light .linktree-card { border-radius: 1.1rem; box-shadow: 0 18px 45px rgba(15,23,42,.12); }
+        .theme-light .link-btn { border-radius: 14px; }
+        .theme-light .theme { border-radius: 10px; }
+        .theme-light .date { border-radius: 12px; }
+        .theme-ocean .linktree-card { border-radius: 30px; box-shadow: 0 25px 70px rgba(2,132,199,.25); }
+        .theme-ocean .link-btn { border-radius: 18px; }
+        .theme-ocean .custom-field-item, .theme-ocean .info-row { border-radius: 14px; }
+        .theme-sunset .linktree-card { border-radius: 2.6rem 1.4rem 2.6rem 1.4rem; }
+        .theme-sunset .link-btn { border-radius: 18px 42px 18px 42px; }
+        .theme-sunset .theme { border-radius: 12px 26px 12px 26px; }
+        .theme-rose .linktree-card { border-radius: 3rem; }
+        .theme-rose .link-btn { border-radius: 999px; box-shadow: 0 8px 22px rgba(190,24,93,.16); }
+        .theme-royal .linktree-card { border-radius: 22px; }
+        .theme-royal .link-btn { border-radius: 12px; }
+        .theme-royal .event-title { letter-spacing: .4px; }
+        .theme-mono .linktree-card { border-radius: 10px; box-shadow: 0 22px 40px rgba(0,0,0,.5); }
+        .theme-mono .link-btn { border-radius: 8px; text-transform: uppercase; letter-spacing: .04em; }
+        .theme-mono .theme { border-radius: 6px; }
+        .theme-terminal, .theme-terminal .linktree-card, .theme-terminal .link-btn, .theme-terminal .info-row { font-family: 'Courier New', monospace; }
+        .theme-terminal .linktree-card { border-radius: 6px; border-style: dashed; box-shadow: 0 0 0 1px rgba(74,222,128,.05), 0 0 45px rgba(34,197,94,.12); }
+        .theme-terminal .link-btn { border-radius: 4px; justify-content: flex-start; }
+        .theme-terminal .event-title::before { content:'> '; opacity:.55; }
+        .theme-terminal .theme { border-radius: 3px; }
+        .theme-terminal .date { border-radius: 3px; }
+
+        .block-section-label{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;opacity:.82;margin:0 0 .7rem}.zoom-schedule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.2rem}.zoom-schedule > span{font-size:.92rem;line-height:1.4;display:flex;align-items:center;gap:.75rem;background:var(--info-row-bg);border:1px solid rgba(255,255,255,.1);padding:.85rem 1rem;border-radius:16px;min-width:0;box-sizing:border-box}.zoom-schedule > span > i{width:1.25rem;flex:0 0 1.25rem;text-align:center;margin:0;opacity:.92}.zoom-schedule > span > strong{font-weight:750;white-space:nowrap;flex:0 0 auto}.zoom-schedule .schedule-value{font-weight:600;color:var(--info-value-color);min-width:0;flex:1;overflow-wrap:normal;word-break:normal;white-space:normal}.zoom-credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.7rem}.zoom-credential{display:flex;align-items:center;gap:.8rem;background:var(--info-row-bg);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:.72rem .8rem;min-width:0}.zoom-credential-icon{width:1.6rem;flex:0 0 1.6rem;text-align:center;opacity:.92}.zoom-credential-main{min-width:0;display:flex;flex-direction:column;gap:2px}.zoom-credential-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;opacity:.64;font-weight:750}.zoom-credential-value{font-size:.97rem;font-weight:750;letter-spacing:.02em;overflow-wrap:anywhere}.zoom-credential .copy-btn{margin-left:auto;flex:0 0 34px}.zoom-note{margin-top:.7rem;padding:.72rem .9rem;border-radius:14px;background:rgba(255,255,255,.045);font-size:.86rem;line-height:1.5;display:flex;align-items:flex-start;gap:.65rem}.zoom-note-icon{width:1.15rem;flex:0 0 1.15rem;text-align:center;margin-top:.15rem;opacity:.92}.zoom-note-label{font-weight:750;flex:0 0 auto;white-space:nowrap}.zoom-note-text{min-width:0;flex:1}.field-card{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}.field-left{display:flex;gap:.7rem;align-items:flex-start}.field-description{font-size:.78rem;opacity:.7;margin-top:.15rem}.field-value-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;text-align:right}.field-value-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.6}.field-value{font-weight:700}
+
+        @media (max-width:550px) {
+            .linktree-card { padding:1.5rem 1.2rem; } .event-title { font-size:1.6rem; } .theme { font-size:1.1rem; }
+            .link-btn { padding:0.8rem 1rem; font-size:0.95rem; } .info-row { font-size:0.85rem; padding:0.5rem 0.8rem; }
+            .logo-img { max-width:75px; } .copy-btn { width:32px; height:32px; } .zoom-schedule,.zoom-credentials{grid-template-columns:1fr}.zoom-schedule > span{font-size:.86rem;padding:.8rem .85rem;gap:.55rem}.zoom-schedule > span > strong{white-space:nowrap}.zoom-note{gap:.55rem}.zoom-note-label{white-space:normal}.zoom-btn{font-size:1rem;padding:.95rem 1rem;}
+            .paper-memo-wrapper { padding:1.5rem 1.2rem 1.3rem 1.2rem; } .memo-body { font-size:1rem; } .memo-header { font-size:1.4rem; }
+            .stamp-badge { width:55px; height:55px; font-size:0.55rem; top:10px; right:10px; }
+            .paper-memo-wrapper::after { width:32px; height:14px; top:-14px; }
+            .gated-btn { padding:0.8rem 1rem; font-size:0.9rem; }
+        }
+    </style>
+</head>
+<body class="theme-bimtek fx-float hover-lift shadow-soft logo-anim-pulse logo-style-circle glass-card">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="animated-bg">
+        <div class="gradient-core"></div>
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+    <div class="noise-overlay"></div>
+    
+
+
+    <div class="linktree-card">
+        <div class="logo"><img class="logo-img" src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Logo_Mahkamah_Agung_RI.png" alt="Logo"></div>
+        <div class="event-title">Bimbingan Teknis PNBP</div>
+        <div class="subhead">Direktorat Jenderal Badan Peradilan Umum</div>
+        <div class="theme"><i class="fas fa-scale-balanced" style="margin-right:6px;"></i> Penyelesaian Sengketa Perkara Keperdataan</div>
+        <div class="date"><i class="fas fa-calendar-alt"></i> Semarang, 10 s.d. 17 September 2026</div>
+
+        
+        <div class="theme-motif" aria-label="Identitas kegiatan">
+            
+                <span class="motif-icon"><i class="fas fa-graduation-cap"></i></span><span class="motif-icon"><i class="fas fa-chalkboard-user"></i></span><span class="motif-icon"><i class="fas fa-users"></i></span>
+            
+            <div class="motif-label"></div>
+        </div>
+        
+
+        
+        <button class="memo-trigger-btn" id="openMemoBtn"><i class="fas fa-envelope-open-text"></i> 🗒️ Catatan Penting</button>
+        
+
+        
+        <div class="content-blocks">
+        
+            
+            
+                
+                <div class="content-block block-anim-glow">
+                
+                    <button class="gated-btn" data-link-id="block_link_0" data-start="" data-end="" data-name="Registrasi"><i class="fas fa-pen-to-square"></i>Registrasi<i class="fas fa-arrow-right" style="margin-left:auto"></i></button>
+                    <span id="block_link_0" data-encoded="aHR0cHM6Ly9mb3Jtcy5nbGUvZHlHRjdpQjNTTjNWa3M1RDY=" style="display:none"></span>
+                
+                </div>
+            
+        
+            
+            
+                <div class="content-block block-anim-bounce block-separator line"></div>
+            
+        
+            
+            
+                
+                <div class="content-block block-anim-glow zoom-card">
+                    <div class="block-section-label"><i class="fas fa-video"></i> Zoom Meeting</div>
+                    <a href="https://us02web.zoom.us/j/83113309310?pwd=kM65mgibN0abihKO63Rdx94draELKv.1" class="link-btn zoom-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-video"></i><span>Zoom Pembukaan Kegiatan </span><i class="fas fa-arrow-right" style="margin-left:auto"></i>
+                    </a>
+                    <div class="zoom-meta zoom-schedule">
+                        <span><i class="fas fa-calendar-day"></i><strong>Hari/Tanggal:</strong><span class="schedule-value">Kamis, 10 September 2026</span></span>
+                        <span><i class="fas fa-clock"></i><strong>Waktu:</strong><span class="schedule-value">09:00 WIB</span></span>
+                    </div>
+                    
+                    
+                    <div class="zoom-credentials">
+                        <div class="zoom-credential"><i class="fas fa-id-badge zoom-credential-icon"></i><div class="zoom-credential-main"><span class="zoom-credential-label">Meeting ID</span><span class="zoom-credential-value">831 1330 9310</span></div><button class="copy-btn" type="button" title="Salin Meeting ID" aria-label="Salin Meeting ID" data-copy="831 1330 9310"><i class="fas fa-copy"></i></button></div>
+                        <div class="zoom-credential"><i class="fas fa-lock zoom-credential-icon"></i><div class="zoom-credential-main"><span class="zoom-credential-label">Passcode</span><span class="zoom-credential-value">PNBP2026</span></div><button class="copy-btn" type="button" title="Salin Passcode" aria-label="Salin Passcode" data-copy="PNBP2026"><i class="fas fa-copy"></i></button></div>
+                    </div>
+                </div>
+            
+        
+            
+            
+                <div class="content-block block-anim-bounce block-separator line"></div>
+            
+        
+            
+            
+                
+                <div class="content-block block-anim-shimmer zoom-card">
+                    <div class="block-section-label"><i class="fas fa-video"></i> Zoom Meeting</div>
+                    <a href="https://us02web.zoom.us/j/81908644490?pwd=eTTluXnHWSgX9aQAeiacM1sbzQC8Dv.1" class="link-btn zoom-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-video"></i><span>Zoom Sinkronus</span><i class="fas fa-arrow-right" style="margin-left:auto"></i>
+                    </a>
+                    <div class="zoom-meta zoom-schedule">
+                        <span><i class="fas fa-calendar-day"></i><strong>Hari/Tanggal:</strong><span class="schedule-value">Senin, 14 September 2026</span></span>
+                        <span><i class="fas fa-clock"></i><strong>Waktu:</strong><span class="schedule-value">09:00 – 12:00 WIB</span></span>
+                    </div>
+                    <div class="zoom-note"><span class="zoom-note-icon"><i class="fas fa-circle-info"></i></span><span class="zoom-note-label">Catatan:</span><span class="zoom-note-text">Dilaksanakan hingga hari Selasa, 15 September 2026 dengan waktu yang sama.</span></div>
+                    
+                    <div class="zoom-credentials">
+                        <div class="zoom-credential"><i class="fas fa-id-badge zoom-credential-icon"></i><div class="zoom-credential-main"><span class="zoom-credential-label">Meeting ID</span><span class="zoom-credential-value">819 0864 4490</span></div><button class="copy-btn" type="button" title="Salin Meeting ID" aria-label="Salin Meeting ID" data-copy="819 0864 4490"><i class="fas fa-copy"></i></button></div>
+                        <div class="zoom-credential"><i class="fas fa-lock zoom-credential-icon"></i><div class="zoom-credential-main"><span class="zoom-credential-label">Passcode</span><span class="zoom-credential-value">PNBP2026</span></div><button class="copy-btn" type="button" title="Salin Passcode" aria-label="Salin Passcode" data-copy="PNBP2026"><i class="fas fa-copy"></i></button></div>
+                    </div>
+                </div>
+            
+        
+            
+            
+                <div class="content-block block-anim-float block-html"><ul>
+    <li>
+        <strong>Narasumber 1:</strong>
+        YM. Agus Subroto, S.H., M.H.<br>
+        <em>Hakim Agung Kamar Perdata Mahkamah Agung Republik Indonesia</em>
+    </li>
+    <li>
+        <strong>Narasumber 2:</strong>
+        Sahrul Rabain, S.H., M.H.<br>
+        <em>Purnabakti Ketua Kamar Perdata Mahkamah Agung Republik Indonesia</em>
+    </li>
+</ul></div>
+            
+        
+        </div>
+        
+
+        <div class="links-container legacy-links">
+            
+            
+            
+        </div>
+
+        
+
+        
+        <div class="footer-alamat"><i class="fas fa-building"></i><span class="alamat-text">Gedung Sekretariat Mahkamah Agung RI Lantai 3, 4, dan 5, Jalan Jenderal A. Yani Kav. 58 (ByPass), Cempaka Putih Timur, Jakarta Pusat</span></div>
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        (function() {
+            const ADVANCED = {"audio": {"autoplay": false, "enabled": false, "loop": true, "title": "Musik Latar", "url": "", "visible_player": false, "volume": "0.20"}, "branding": {"logo_animation": "pulse", "logo_size": "100", "logo_style": "circle"}, "content_blocks": [{"animation": "glow", "field": {"animation": "glow", "description": "", "end": "", "icon": "fa-pen-to-square", "interactive": false, "link": "https://forms.gle/dyGF7iB3SN3Vks5D6", "loop": false, "name": "Registrasi", "start": "", "type": "timer", "value": "https://forms.gle/dyGF7iB3SN3Vks5D6", "value_label": ""}, "icon": "fa-pen-to-square", "title": "Registrasi", "type": "field"}, {"animation": "bounce", "icon": "", "separator": {"label": "", "style": "line"}, "title": "", "type": "separator"}, {"animation": "glow", "icon": "fa-video", "title": "Zoom Pembukaan Kegiatan ", "type": "zoom", "zoom": {"animation": "glow", "date": "2026-09-10", "desc": "", "end_time": "", "icon": "fa-video", "link": "https://us02web.zoom.us/j/83113309310?pwd=kM65mgibN0abihKO63Rdx94draELKv.1", "meeting_id": "831 1330 9310", "passcode": "PNBP2026", "schedule_note": "", "start_time": "09:00", "timezone": "WIB", "title": "Zoom Pembukaan Kegiatan "}}, {"animation": "bounce", "icon": "", "separator": {"label": "", "style": "line"}, "title": "", "type": "separator"}, {"animation": "shimmer", "icon": "fa-video", "title": "Zoom Sinkronus", "type": "zoom", "zoom": {"animation": "shimmer", "date": "2026-09-14", "desc": "", "end_time": "12:00", "icon": "fa-video", "link": "https://us02web.zoom.us/j/81908644490?pwd=eTTluXnHWSgX9aQAeiacM1sbzQC8Dv.1", "meeting_id": "819 0864 4490", "passcode": "PNBP2026", "schedule_note": "Dilaksanakan hingga hari Selasa, 15 September 2026 dengan waktu yang sama.", "start_time": "09:00", "timezone": "WIB", "title": "Zoom Sinkronus"}}, {"animation": "float", "html": {"body": "\u003cul\u003e\n    \u003cli\u003e\n        \u003cstrong\u003eNarasumber 1:\u003c/strong\u003e\n        YM. Agus Subroto, S.H., M.H.\u003cbr\u003e\n        \u003cem\u003eHakim Agung Kamar Perdata Mahkamah Agung Republik Indonesia\u003c/em\u003e\n    \u003c/li\u003e\n    \u003cli\u003e\n        \u003cstrong\u003eNarasumber 2:\u003c/strong\u003e\n        Sahrul Rabain, S.H., M.H.\u003cbr\u003e\n        \u003cem\u003ePurnabakti Ketua Kamar Perdata Mahkamah Agung Republik Indonesia\u003c/em\u003e\n    \u003c/li\u003e\n\u003c/ul\u003e"}, "icon": "fa-graduation-cap", "title": "", "type": "html"}], "custom_fields": [{"animation": "glow", "description": "", "end": "", "icon": "fa-pen-to-square", "interactive": false, "link": "https://forms.gle/dyGF7iB3SN3Vks5D6", "loop": false, "name": "Registrasi", "start": "", "type": "timer", "value": "https://forms.gle/dyGF7iB3SN3Vks5D6", "value_label": ""}], "effects": {"animation": "float", "card_glass": true, "enable_parallax": true, "hover_style": "lift", "page_enter": "fade", "particle_count": "8", "reduced_motion": false, "shadow_style": "soft", "sprinkle": "none"}, "links": {"alamat": "Gedung Sekretariat Mahkamah Agung RI Lantai 3, 4, dan 5, Jalan Jenderal A. Yani Kav. 58 (ByPass), Cempaka Putih Timur, Jakarta Pusat", "materi": "", "registrasi": "", "show_alamat": true, "show_materi": true, "show_registrasi": false, "show_whatsapp": false, "whatsapp": ""}, "zoom_blocks": [{"animation": "glow", "date": "2026-09-10", "desc": "", "end_time": "", "icon": "fa-video", "link": "https://us02web.zoom.us/j/83113309310?pwd=kM65mgibN0abihKO63Rdx94draELKv.1", "meeting_id": "831 1330 9310", "passcode": "PNBP2026", "schedule_note": "", "start_time": "09:00", "timezone": "WIB", "title": "Zoom Pembukaan Kegiatan "}, {"animation": "shimmer", "date": "2026-09-14", "desc": "", "end_time": "12:00", "icon": "fa-video", "link": "https://us02web.zoom.us/j/81908644490?pwd=eTTluXnHWSgX9aQAeiacM1sbzQC8Dv.1", "meeting_id": "819 0864 4490", "passcode": "PNBP2026", "schedule_note": "Dilaksanakan hingga hari Selasa, 15 September 2026 dengan waktu yang sama.", "start_time": "09:00", "timezone": "WIB", "title": "Zoom Sinkronus"}]};
+            const ZOOM_BLOCKS = ADVANCED.zoom_blocks || [];
+            const memoIsi = "\u003cp class=\"ql-align-center\"\u003eUntuk memudahkan komunikasi dan koordinasi, dimohon kepada peserta untuk bergabung pada grup whatsapp melalui QR Code berikut\u003c/p\u003e\u003cp class=\"ql-align-center\"\u003e\u003cimg src=\"https://res.cloudinary.com/phc3rtjv/image/upload/v1787536241/Grup_WA_Bimtek_Keperdataan_gk6dir.png\"\u003e\u003c/p\u003e";
+            const autoShow = true;
+            const audio = document.getElementById('bgAudio');
+            if (audio) audio.volume = Math.min(1, Math.max(0, Number((ADVANCED.audio || {}).volume || 0.2)));
+            const audioToggle = document.getElementById('audioToggle');
+            if (audioToggle && audio) audioToggle.addEventListener('click', () => { audio.play().catch(()=>{}); audio.style.display='block'; audioToggle.style.display='none'; });
+            const particles = Number((ADVANCED.effects || {}).particle_count || 0);
+            if (particles > 0) for (let i=0;i<particles;i++) { const p=document.createElement('span'); p.className='particle'; p.style.left=(Math.random()*100)+'vw'; p.style.bottom=(-10-Math.random()*30)+'vh'; p.style.animationDuration=(9+Math.random()*14)+'s'; p.style.animationDelay=(-Math.random()*12)+'s'; document.body.appendChild(p); }
+            const sprinkleStyle=(ADVANCED.effects||{}).sprinkle||'none';
+            const sprinkleLayer=document.getElementById('sprinkleLayer');
+            if(sprinkleLayer && sprinkleStyle!=='none'){ const n=Math.max(8, Math.min(60, particles || 24)); for(let i=0;i<n;i++){ const el=document.createElement('span'); el.className='sprinkle-item'; el.style.left=(Math.random()*100)+'vw'; el.style.top=(-10-Math.random()*40)+'vh'; el.style.setProperty('--drift',((Math.random()-.5)*24)+'vw'); el.style.setProperty('--duration',(7+Math.random()*10)+'s'); el.style.setProperty('--delay',(-Math.random()*12)+'s'); el.style.fontSize=(8+Math.random()*10)+'px'; sprinkleLayer.appendChild(el); } }
+            if ((ADVANCED.effects || {}).reduced_motion && window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce-motion');
+            const enter = (ADVANCED.effects || {}).page_enter || 'fade';
+            if (enter !== 'none') document.querySelector('.linktree-card')?.classList.add('page-enter-'+enter);
+
+            const openMemoBtn = document.getElementById('openMemoBtn');
+
+            function showMemo() {
+                if (!memoIsi.trim()) return;
+                Swal.fire({
+                    html: `<div class="paper-memo-wrapper">
+                        <div class="memo-lines"></div>
+                        <div class="stamp-badge">PENTING<br>📌</div>
+                        <div class="memo-content-inner">
+                            <div class="memo-header"><i class="fas fa-paperclip"></i> Memo Resmi</div>
+                            <div class="memo-body">${memoIsi}</div>
+                        </div>
+                    </div>`,
+                    showConfirmButton: true,
+                    confirmButtonText: '<i class="fas fa-check"></i> Saya Mengerti',
+                    showCloseButton: true,
+                    closeButtonHtml: '<i class="fas fa-times"></i>',
+                    customClass: { popup: 'memo-popup' },
+                    background: 'transparent',
+                    backdrop: 'rgba(0,0,0,0.7)',
+                    allowOutsideClick: true
+                });
+            }
+            if (openMemoBtn) openMemoBtn.addEventListener('click', showMemo);
+            if (autoShow && memoIsi.trim()) setTimeout(showMemo, 1500);
+
+            document.querySelectorAll('.zoom-card .copy-btn[data-copy]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const value = btn.getAttribute('data-copy') || '';
+                    if (!value) return;
+                    try {
+                        await navigator.clipboard.writeText(value);
+                    } catch (e) {
+                        const ta = document.createElement('textarea'); ta.value = value; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+                    }
+                    const icon = btn.querySelector('i');
+                    const old = icon ? icon.className : '';
+                    if (icon) icon.className='fas fa-check';
+                    btn.title='Tersalin';
+                    btn.setAttribute('aria-label','Tersalin');
+                    setTimeout(() => { if (icon) icon.className=old || 'fas fa-copy'; btn.title='Salin'; btn.setAttribute('aria-label','Salin'); }, 1400);
+                });
+            });
+
+            document.querySelectorAll('.gated-btn').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const startStr = btn.getAttribute('data-start');
+                    const endStr = btn.getAttribute('data-end');
+                    const name = btn.getAttribute('data-name') || 'Fitur';
+                    const linkId = btn.getAttribute('data-link-id');
+                    const encodedSpan = document.getElementById(linkId);
+                    let decodedLink = '';
+                    if (encodedSpan) {
+                        try { decodedLink = atob(encodedSpan.getAttribute('data-encoded')); } catch(er){}
+                    }
+                    const now = new Date();
+                    const start = startStr ? new Date(startStr) : null;
+                    const end = endStr ? new Date(endStr) : null;
+                    const fmt = d => d ? new Intl.DateTimeFormat('id-ID', {dateStyle:'full', timeStyle:'short', timeZone:'Asia/Jakarta'}).format(d) : '';
+                    if (start && now < start) {
+                        Swal.fire({icon:'info', title:`${name} Belum Dibuka`, html:`Dibuka pada:<br><strong>${fmt(start)} WIB</strong>`, confirmButtonColor:'#6366f1'});
+                        return;
+                    }
+                    if (end && now > end) {
+                        Swal.fire({icon:'warning', title:`${name} Telah Ditutup`, html:`Ditutup pada:<br><strong>${fmt(end)} WIB</strong>`, confirmButtonColor:'#6366f1'});
+                        return;
+                    }
+                    if (decodedLink) window.open(decodedLink, '_blank');
+                    else Swal.fire({icon:'success', title:`${name} Tersedia`, text:'Silakan lanjutkan.', confirmButtonColor:'#6366f1'});
+                });
+            });
+
+            if ((ADVANCED.effects || {}).enable_parallax) {
+                document.addEventListener('mousemove', e => {
+                    const shapes = document.querySelectorAll('.shape');
+                    const mx = e.clientX / window.innerWidth, my = e.clientY / window.innerHeight;
+                    shapes.forEach((s, i) => s.style.transform = `translate(${(mx-.5)*12*(i+.5)}px, ${(my-.5)*12*(i+.8)}px)`);
+                });
+            }
+
+            const card = document.querySelector('.linktree-card');
+            if (card) {
+                card.style.opacity = '0'; card.style.transform = 'translateY(18px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1'; card.style.transform = 'translateY(0)';
+                }, 80);
+            }
+        })();
+    </script>
+</body>
+</html>
